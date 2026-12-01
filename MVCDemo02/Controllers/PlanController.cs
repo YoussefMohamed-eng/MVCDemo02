@@ -83,7 +83,7 @@ namespace MVCDemo02.Controllers
          */
         #endregion
         [HttpGet]
-        [ValidateAntiForgeryToken] //Action filter
+      
         public async Task<IActionResult> Edit(int id,CancellationToken ct)
         {
             var plan = await _planRepository.GetPlanByIdAsync(id);
@@ -110,6 +110,7 @@ namespace MVCDemo02.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken] //Action filter
         public async Task<IActionResult> Edit([FromRoute]int id ,UpdatePlanViewModel updatedPlan,CancellationToken ct )
         {
             if (!ModelState.IsValid) return View(updatedPlan);
