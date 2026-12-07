@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MVCDemo02.Entities;
+using MVCDemo03.Entities;
 using System.Reflection;
 
-namespace MVCDemo02.Contexts
+namespace MVCDemo03.Contexts
 {
     public class GymDbContext : DbContext
     {

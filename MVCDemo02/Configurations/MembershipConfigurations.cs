@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using MVCDemo02.Entities;
+using MVCDemo03.Entities;
 
-namespace MVCDemo02.Configurations
+namespace MVCDemo03.Configurations
 {
     public class MembershipConfigurations : IEntityTypeConfiguration<Membership>
     {

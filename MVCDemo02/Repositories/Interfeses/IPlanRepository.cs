@@ -1,6 +1,6 @@
-﻿using MVCDemo02.Entities;
+﻿using MVCDemo03.Entities;
 
-namespace MVCDemo02.Repositories.Interfeses
+namespace MVCDemo03.Repositories.Interfeses
 {
     public interface IPlanRepository
     {

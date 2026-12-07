@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace MVCDemo02.Migrations
+namespace MVCDemo03.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

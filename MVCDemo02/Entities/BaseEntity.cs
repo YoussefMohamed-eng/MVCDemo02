@@ -1,4 +1,4 @@
-﻿namespace MVCDemo02.Entities
+﻿namespace MVCDemo03.Entities
 {
     public abstract class BaseEntity
     {

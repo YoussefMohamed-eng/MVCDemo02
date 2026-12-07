@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using MVCDemo02.Contexts;
-using MVCDemo02.Controllers;
-using MVCDemo02.Repositories.Classes;
-using MVCDemo02.Repositories.Interfeses;
+using MVCDemo03.Contexts;
+using MVCDemo03.Controllers;
+using MVCDemo03.Repositories.Classes;
+using MVCDemo03.Repositories.Interfeses;
+using MVCDemo03.Services.Classes;
+using MVCDemo03.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +23,9 @@ builder.Services.AddDbContext<GymDbContext>(options =>
 
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
-
+builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<IPlanService , PlanService>();
+builder.Services.AddScoped<IMemberService, MemberService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MVCDemo02.Contexts;
-using MVCDemo02.Entities;
-using MVCDemo02.Repositories.Interfeses;
+using MVCDemo03.Contexts;
+using MVCDemo03.Entities;
+using MVCDemo03.Repositories.Interfeses;
 
-namespace MVCDemo02.Repositories.Classes
+namespace MVCDemo03.Repositories.Classes
 {
     public class PlanRepository : IPlanRepository
     {

@@ -1,4 +1,4 @@
-﻿namespace MVCDemo02.Entities.Enums
+﻿namespace MVCDemo03.Entities.Enums
 {
     public enum Gender
     {

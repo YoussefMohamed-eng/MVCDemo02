@@ -1,7 +1,7 @@
-﻿using MVCDemo02.Entities;
+﻿using MVCDemo03.Entities;
 using System.Linq.Expressions;
 
-namespace MVCDemo02.Repositories.Interfeses
+namespace MVCDemo03.Repositories.Interfeses
 {
     public interface IMembershipRepository
     {

@@ -1,6 +1,6 @@
-﻿using MVCDemo02.Entities.Enums;
+﻿using MVCDemo03.Entities.Enums;
 
-namespace MVCDemo02.Entities
+namespace MVCDemo03.Entities
 {
     public abstract class GymUser : BaseEntity
     {
