@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MVCDemo03.Services.Interfaces;
+using MVCDemo03.ViewModels.Members;
 
 namespace MVCDemo03.Controllers
 {
@@ -17,6 +18,94 @@ namespace MVCDemo03.Controllers
         {
             var members = await _memberService.GetAllMembersAsync(ct);
             return View(members);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Details(int id ,CancellationToken ct)
+        {
+            var memberViewModel = await _memberService.GetMemberDetailsAsync(id , ct);
+            if (memberViewModel is null) 
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction(nameof(Index));
+            
+            }
+            return View(memberViewModel);
+
+        }
+
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateMemberViewModel  model,CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var result = await _memberService.CreateMemberAsync(model, ct);
+
+            if (result == false)
+            {
+                ModelState.AddModelError("", "A Member can not be created");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member created successfully";
+            return RedirectToAction(nameof(Index));
+
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id , CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit([FromRoute] int id,UpdateMemberViewModel model ,CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var result =await _memberService.UpdateMemberDetailsAsync(id, model, ct);
+            if(!result)
+            {
+                ModelState.AddModelError("", "No edits were saved");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member updated successfully";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id , CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id ,CancellationToken ct)
+        {
+            var result = await _memberService.RemoveMemberAsync(id, ct);
+            if (result)
+                TempData["SuccessMessage"] = "Member deleted successfully";
+            else
+                TempData["ErrorMessage"] = "Member could not be deleted";
+            return RedirectToAction(nameof(Index));
         }
     }
 }
