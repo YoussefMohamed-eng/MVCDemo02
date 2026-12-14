@@ -20,7 +20,7 @@ namespace MVCDemo03.Controllers
             return View(members);
         }
 
-        [HttpPost]
+        [HttpGet]
         public async Task<IActionResult> Details(int id ,CancellationToken ct)
         {
             var memberViewModel = await _memberService.GetMemberDetailsAsync(id , ct);
