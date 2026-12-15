@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using MVCDemo03.Entities;
 using MVCDemo03.ViewModels.Members;
+using MVCDemo03.ViewModels.Memberships;
+using MVCDemo03.ViewModels.Trainers;
 
 namespace MVCDemo03.Profiles
 {
@@ -8,7 +10,51 @@ namespace MVCDemo03.Profiles
     {
         public MappingProfile()
         {
-            MapMember();  
+            MapMember();
+            MapTrainer();
+            MapMembership();
+        }
+
+        private void MapMembership()
+        {
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(dict => dict.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dict => dict.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan ,PlanSelectListViewModel>();
+        }
+
+        private void MapTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>();
+
+            CreateMap<Trainer, TrainerDetailsViewModel>()
+                    .ForMember(d => d.Address, o => o.MapFrom(s => $"{s.Address.BuildingNumber} - {s.Address.Street} - {s.Address.City}"))
+                    .ForMember(d => d.HireDate, o => o.MapFrom(s => s.HireDate.ToShortDateString()));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                    .ForMember(d => d.Address, o => o.MapFrom(s => new Address
+                    {
+                        BuildingNumber = s.BuildingNumber,
+                        City = s.City,
+                        Street = s.Street,
+                    }));
+
+            CreateMap<Trainer, UpdateTrainerViewModel>()
+                    .ForMember(d => d.BuildingNumber, o => o.MapFrom(s => s.Address.BuildingNumber))
+                    .ForMember(d => d.City, o => o.MapFrom(s => s.Address.City))
+                    .ForMember(d => d.Street, o => o.MapFrom(s => s.Address.Street));
+
+            CreateMap<UpdateTrainerViewModel, Trainer>()
+                    .ForMember(d => d.Name, o => o.Ignore())
+                    .AfterMap((s, d) =>
+                    {
+                        d.Address.BuildingNumber = s.BuildingNumber;
+                        d.Address.City = s.City;
+                        d.Address.Street = s.Street;
+                        d.UpdatedAt = DateTime.Now;
+                    });
         }
 
         private void MapMember()
@@ -49,11 +95,11 @@ namespace MVCDemo03.Profiles
                     .ForMember(dest => dest.Name, opt => opt.Ignore())
                     .AfterMap((src, dest) =>
                     {
-                        dest.Address.BuildingNumber=src.BuildingNumber;
-                        dest.Address.City=src.City;
-                        dest.Address.Street=src.Street;
+                        dest.Address.BuildingNumber = src.BuildingNumber;
+                        dest.Address.City = src.City;
+                        dest.Address.Street = src.Street;
 
-                        dest.UpdatedAt=DateTime.Now;
+                        dest.UpdatedAt = DateTime.Now;
                     });
 
         }
