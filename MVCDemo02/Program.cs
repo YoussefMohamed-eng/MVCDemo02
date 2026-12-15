@@ -33,6 +33,7 @@ builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped<ITrainerService, TrainerService>();
 builder.Services.AddScoped<IMembershipService, MembershipService>();
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>)); //open Generic
 builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
 var app = builder.Build();
 #region DataSeeding
