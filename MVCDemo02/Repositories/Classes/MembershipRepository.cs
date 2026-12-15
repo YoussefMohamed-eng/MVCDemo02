@@ -15,9 +15,11 @@ namespace MVCDemo03.Repositories.Classes
             _dbContext = dbContext;
         }
 
-        public Task<int> AddAsync(Membership entity, CancellationToken ct)
+        public async Task<int> AddAsync(Membership entity, CancellationToken ct)
         {
-            throw new NotImplementedException();
+            await _dbContext.Memberships.AddAsync(entity, ct);
+            await _dbContext.SaveChangesAsync(ct);
+            return entity.Id;
         }
 
         public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default)
