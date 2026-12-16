@@ -26,7 +26,7 @@ namespace MVCDemo03.Services.Classes
         public async Task<bool> CancelMembershipAsync(int memberId, CancellationToken ct = default)
         {
             var now = DateTime.Now;
-            var membership = await _membershipRepository.FirstOrDefaultAsync(m => m.MemberId == memberId && m.EndDate > now ,tracking : true ,ct:ct)
+            var membership = await _membershipRepository.FirstOrDefaultAsync(m => m.MemberId == memberId && m.EndDate > now, tracking: true, ct: ct);
                 if(membership is null) return false;
             int affected;
             if(membership.StartDate > now) //Upcoming
