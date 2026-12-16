@@ -23,6 +23,25 @@ namespace MVCDemo03.Services.Classes
             _mapper = mapper;
         }
 
+        public async Task<bool> CancelMembershipAsync(int memberId, CancellationToken ct = default)
+        {
+            var now = DateTime.Now;
+            var membership = await _membershipRepository.FirstOrDefaultAsync(m => m.MemberId == memberId && m.EndDate > now ,tracking : true ,ct:ct)
+                if(membership is null) return false;
+            int affected;
+            if(membership.StartDate > now) //Upcoming
+            {
+                affected = await _membershipRepository.DeleteAsync(membership ,ct);
+            }
+            else //active
+            {
+                membership.EndDate = now;
+                membership.UpdatedAt = now;
+                affected = await _membershipRepository.UpdateAsync(ct);
+            }
+            return affected > 0;
+        }
+
         public async Task<bool> CreateMembershipAsync(CreateMembershipViewModel model, CancellationToken ct = default)
         {
             if (!await _memberRepository.AnyAsync(m => m.Id == model.MemberId, ct))

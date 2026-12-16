@@ -50,5 +50,19 @@ namespace MVCDemo03.Controllers
             ViewBag.Members = new SelectList(await _membershipService.GetMembersForDropDownAsync(ct), "Id", "Name");
         }
         #endregion
+
+        #region Cancel
+        [HttpPost]
+        public async Task<IActionResult> Cancel (int memberId ,CancellationToken ct)
+        {
+            var result = await _membershipService.CancelMembershipAsync(memberId, ct);
+            if (result)
+                TempData["SuccessMessage"] = "Membership cancelled";
+            else
+                TempData["ErrorMessage"] = "Can not cancel the membership";
+
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
     }
 }
