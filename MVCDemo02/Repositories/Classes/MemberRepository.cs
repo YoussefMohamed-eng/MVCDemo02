@@ -8,11 +8,11 @@ namespace MVCDemo03.Repositories.Classes
 {
     public class MemberRepository :GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
+        
 
         public MemberRepository(GymDbContext dbContext) :base(dbContext)
         {
-            _dbContext = dbContext;
+            
         }
 
        
@@ -30,10 +30,11 @@ namespace MVCDemo03.Repositories.Classes
 
         }
 
-
-
-
-
-        
+        public async Task<string?> GetPhotoAsync(int memberId, CancellationToken ct = default)
+        {
+            return Set.AsNoTracking().Where(m => m.Id == memberId)
+                .Select(m => m.Photo)
+                .FirstOrDefault();
+        }
     }
 }

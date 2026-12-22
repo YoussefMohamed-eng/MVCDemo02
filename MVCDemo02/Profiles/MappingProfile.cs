@@ -2,6 +2,7 @@
 using MVCDemo03.Entities;
 using MVCDemo03.ViewModels.Members;
 using MVCDemo03.ViewModels.Memberships;
+using MVCDemo03.ViewModels.Sessions;
 using MVCDemo03.ViewModels.Trainers;
 
 namespace MVCDemo03.Profiles
@@ -13,6 +14,25 @@ namespace MVCDemo03.Profiles
             MapMember();
             MapTrainer();
             MapMembership();
+            MapSession();
+
+        }
+
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                    .ForMember(d => d.TrainerName, o => o.MapFrom(s => s.Trainer.Name))
+                    .ForMember(d => d.Status, o => o.MapFrom(s => s.StartDate > DateTime.Now ? "Upcoming"
+                                                               : s.EndDate > DateTime.Now ? "Ongoing" : "Completed"));
+
+            CreateMap<Trainer, TrainerSelectViewModel>();
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>()
+                    .AfterMap((s, d) => d.UpdatedAt = DateTime.Now);
         }
 
         private void MapMembership()

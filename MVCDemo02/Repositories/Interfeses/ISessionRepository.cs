@@ -3,8 +3,9 @@ using System.Linq.Expressions;
 
 namespace MVCDemo03.Repositories.Interfeses
 {
-    public interface ISessionRepository
+    public interface ISessionRepository : IGenericRepository<Session>
     {
-        Task<bool> AnyAsync(Expression<Func<Session, bool>> predicate, CancellationToken ct = default);
+        Task<IEnumerable<Session>> GetAllWithTrainerAsync(CancellationToken ct = default);
+        Task<Session?> GetByIdWithTrainerAsync(int id, CancellationToken ct = default);
     }
 }

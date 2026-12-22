@@ -12,6 +12,7 @@
 
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/route.css" />
+    <link rel="stylesheet" href="~/css/Auth.css" />
 </head>
 <body>
     <div class="app">
@@ -31,11 +32,14 @@
               
                     <a class="nav-link-r"asp-controller="Home" asp-action="Index"><i class="bi bi-grid-1x2"></i> Dashboard</a>
                 </div>
+                @if (User.IsInRole("SuperAdmin"))
+                {
                 <div class="nav-group">
                     <div class="nav-label">People</div>
                     <a class="nav-link-r" asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
                     <a class="nav-link-r" asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
                 </div>
+                }
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
                     <a class="nav-link-r" asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
@@ -61,6 +65,21 @@
                 </div>
                 <div class="topbar-right">
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>
+                    @*<span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>*@
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="user-chip">
+                            <span class="avatar-txt">@(User.Identity.Name![..1].ToUpper())</span>
+                            <span class="who">
+                                <b>@User.Identity.Name</b>
+                                <small>@(User.IsInRole("SuperAdmin") ? "Super admin" : "Admin")</small>
+                            </span>
+                            @* Logout is a POST form, not a link *@
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="icon-btn danger" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i></button>
+                            </form>
+                        </div>
+                    }
                 </div>
             </header>
 
