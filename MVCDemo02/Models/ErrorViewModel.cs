@@ -1,4 +1,4 @@
-namespace MVCDemo02.Models
+namespace MVCDemo03.Models
 {
     public class ErrorViewModel
     {
