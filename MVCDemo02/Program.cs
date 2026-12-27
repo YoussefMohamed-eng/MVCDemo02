@@ -6,6 +6,7 @@ using MVCDemo03.Controllers;
 using MVCDemo03.DataSeeding;
 using MVCDemo03.Entities.Identity;
 using MVCDemo03.Extensions;
+using MVCDemo03.MailHelper;
 using MVCDemo03.Profiles;
 using MVCDemo03.Repositories.Classes;
 using MVCDemo03.Repositories.Interfeses;
@@ -38,6 +39,7 @@ builder.Services.AddScoped<ITrainerService, TrainerService>();
 builder.Services.AddScoped<IMembershipService, MembershipService>();
 builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+builder.Services.AddScoped<IMailService, MailService>();
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>)); //open Generic
 builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -57,6 +59,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
 var app = builder.Build();
 #region DataSeeding
 
